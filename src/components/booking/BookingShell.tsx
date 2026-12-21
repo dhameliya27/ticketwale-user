@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { Box, Button, Stack, Typography } from '@mui/material';
 import type { ReactNode } from 'react';
 import type { CatalogItem } from '../../data/catalog';
-import { brand } from '../../data/site';
+import { BrandLogo } from '../../theme/BrandLogo';
+import { ThemeToggle } from '../../theme/ThemeToggle';
 import { Icon } from '../discovery/Icon';
 
 export const selectionHeading = { fontSize: { xs: '1.15rem', md: '1rem' }, fontWeight: 800 } as const;
@@ -16,7 +17,8 @@ export function BookingShell({ backHref, children, summary }: { backHref: string
         <Stack sx={{ gap: 3, width: '100%', maxWidth: 494, ml: { md: 'auto' }, mr: { xs: 'auto', md: 0 } }}>
           <Stack sx={{ alignItems: "center", gap: 1 }} direction="row">
             <Button component={Link} href={backHref} aria-label="Go back" color="inherit" sx={{ minWidth: 40, width: 40 }}><Icon name="back" /></Button>
-            <Link href="/" aria-label="Ticketwale home"><Image src={brand.logo} alt="Ticketwale" width={95} height={31} style={{ height: 28, width: 'auto' }} /></Link>
+            <Link href="/" aria-label="Ticketwale home"><BrandLogo width={95} height={28} /></Link>
+            <Box sx={{ ml: 'auto' }}><ThemeToggle /></Box>
           </Stack>
           {children}
         </Stack>

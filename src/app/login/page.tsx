@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
-import { SignInPreview } from '../../components/auth/SignInPreview';
+import { AuthEntry } from '../../features/auth/AuthEntry';
 
-export const metadata: Metadata = { title: 'Sign In', description: 'Preview the Ticketwale sign-in screen.' };
+export const metadata: Metadata = { title: 'Sign In', description: 'Sign in to Ticketwale.', robots: { index: false, follow: false } };
 
-export default function LoginPage() {
-  return <SignInPreview />;
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string | string[] }> }) {
+  const { next } = await searchParams;
+  return <AuthEntry next={typeof next === 'string' ? next : undefined} />;
 }

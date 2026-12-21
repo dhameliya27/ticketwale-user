@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import { SignInPreview } from '../../components/auth/SignInPreview';
+import { AuthEntry } from '../../features/auth/AuthEntry';
 
-export const metadata: Metadata = { title: 'Verification Preview', robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: 'Account Verification', robots: { index: false, follow: false } };
 
 export default function VerificationPage() {
-  return <SignInPreview verification />;
+  return <AuthEntry />;
 }

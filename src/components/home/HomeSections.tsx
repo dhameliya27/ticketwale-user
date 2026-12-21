@@ -51,8 +51,8 @@ function ExperienceSection() {
             '& a': {
               display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 0.75, p: '0 10px 0 14px',
               minHeight: { xs: 64, md: 76 }, borderRadius: '12px', textDecoration: 'none', color: shortcut.color,
-              background: `color-mix(in srgb, ${shortcut.color} 7%, #181a17)`,
-              border: `1px solid color-mix(in srgb, ${shortcut.color} 18%, #181a17)`,
+              background: `color-mix(in srgb, ${shortcut.color} 7%, var(--mui-palette-background-paper))`,
+              border: `1px solid color-mix(in srgb, ${shortcut.color} 18%, var(--mui-palette-background-paper))`,
               fontWeight: 650, fontSize: { xs: 13, md: 15 }, transition: 'transform 170ms ease',
               '& img': { width: { xs: 36, md: 52 }, height: { xs: 36, md: 52 }, flex: 'none' },
               '&:hover': { transform: 'translateY(-2px)' },
@@ -71,11 +71,11 @@ function ExperienceSection() {
 }
 
 function TrendingSection() {
-  const edge = 'radial-gradient(circle at 50% 50%, #0f100e 0 3.5px, transparent 4px)';
+  const edge = 'radial-gradient(circle at 50% 50%, var(--mui-palette-background-default) 0 3.5px, transparent 4px)';
 
   return (
     <Box component="section" id="trending" aria-labelledby="trending-heading" sx={{
-      mx: '15px', my: 3, py: { xs: 3.5, md: 5.5 }, px: { xs: 2, md: 8 }, bgcolor: '#141613', borderRadius: '20px',
+      mx: '15px', my: 3, py: { xs: 3.5, md: 5.5 }, px: { xs: 2, md: 8 }, bgcolor: 'site.muted', borderRadius: '20px',
       backgroundImage: `${edge}, ${edge}`, backgroundSize: '16px 8px', backgroundPosition: '0 -4px, 0 calc(100% + 4px)',
       backgroundRepeat: 'repeat-x',
     }}>
@@ -157,10 +157,10 @@ function ArtistSection() {
 function HotThisWeek() {
   return (
     <Box component="section" aria-labelledby="hot-heading" sx={{
-      position: 'relative', my: 4.5, py: { xs: 4.5, md: 5.5 }, bgcolor: '#1b1c14',
+      position: 'relative', my: 4.5, py: { xs: 4.5, md: 5.5 }, bgcolor: 'site.feature',
       backgroundImage: 'url(/images/ui/hot-pattern.png)', backgroundSize: 'cover', backgroundPosition: 'center', backgroundBlendMode: 'soft-light',
       '&::before, &::after': { content: '""', position: 'absolute', inset: '0 0 auto', height: 10,
-        background: 'radial-gradient(circle at 10px 0, #0f100e 0 4px, transparent 4.5px) 0 0 / 20px 10px repeat-x' },
+        background: 'radial-gradient(circle at 10px 0, var(--mui-palette-background-default) 0 4px, transparent 4.5px) 0 0 / 20px 10px repeat-x' },
       '&::after': { inset: 'auto 0 0', transform: 'scaleY(-1)' },
     }}>
       <Box sx={frame}>

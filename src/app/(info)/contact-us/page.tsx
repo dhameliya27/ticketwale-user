@@ -22,7 +22,7 @@ export default function ContactPage() {
           {CONTACT_TOPICS.map(({ icon, title, text }) => (
             <Stack component="li" direction="row" key={title} spacing={1.5}>
               <Box sx={{ display: 'grid', placeItems: 'center', width: 36, height: 36, flex: '0 0 36px',
-                borderRadius: '50%', color: 'primary.main', bgcolor: '#1d2615' }}>
+                borderRadius: '50%', color: 'primary.main', bgcolor: 'site.accent' }}>
                 <InfoIcon name={icon === 'ticket' ? 'Ticket' : icon === 'trophy' ? 'Trophy' : 'Users'} size={16} />
               </Box>
               <Box>

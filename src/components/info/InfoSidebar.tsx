@@ -28,8 +28,8 @@ export function InfoSidebar() {
                   <Box component="li" key={label}>
                     <Box component={Link} href={href} aria-current={current ? 'page' : undefined}
                       sx={{ px: 1.5, height: { xs: 34, md: 38 }, display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                        border: '1px solid', color: 'text.primary', borderColor: current ? '#34441f' : { xs: 'divider', md: 'transparent' },
-                        bgcolor: current ? '#1d2615' : undefined, whiteSpace: 'nowrap', textDecoration: 'none',
+                        border: '1px solid', color: 'text.primary', borderColor: current ? 'site.accentBorder' : { xs: 'divider', md: 'transparent' },
+                        bgcolor: current ? 'site.accent' : undefined, whiteSpace: 'nowrap', textDecoration: 'none',
                         borderRadius: { xs: '999px', md: '8px' }, fontSize: '0.8125rem', fontWeight: 500,
                         '&:hover': { bgcolor: 'background.paper' }, transition: 'background-color 140ms',
                         '& svg': { display: { xs: 'none', md: 'block' } } }}>

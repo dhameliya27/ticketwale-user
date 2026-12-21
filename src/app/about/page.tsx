@@ -6,6 +6,7 @@ import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { InfoButton } from '../../components/info/InfoButton';
 import { InfoIcon } from '../../components/info/InfoIcon';
+import { OrganizerAuthActions } from '../../features/auth/OrganizerAuthActions';
 import { DIFF, PRINCIPLES, STATS, STEPS, WHY } from '../../data/about';
 
 export const metadata: Metadata = {
@@ -59,7 +60,7 @@ export default function AboutPage() {
         </Box>
       </Box>
 
-      <Box component="section" sx={{ bgcolor: '#0a0b09', color: '#fff' }}>
+      <Box component="section" sx={{ bgcolor: 'site.story', color: 'text.primary' }}>
         <Box sx={{ ...wrap, pt: 6, pb: 6.5, '& p:not(:first-of-type)': { fontSize: '0.875rem', mb: 1.5, lineHeight: 1.6 } }}>
           <Eyebrow>Our story</Eyebrow>
           <Typography component="h2" variant="h2" sx={heading}>Making every outing<br />worth remembering.</Typography>
@@ -78,10 +79,10 @@ export default function AboutPage() {
         <Typography sx={subtitle}>Discover events, movies, sports and experiences worth stepping out for.</Typography>
         <Box sx={{ display: 'grid', gridTemplateColumns: columns, gap: 2 }}>
           {WHY.map(([icon, title, text]) => (
-            <Box key={title} sx={{ p: 2, border: '1px solid #34441f', borderRadius: '12px',
-              background: 'linear-gradient(135deg,#1d2615, transparent 70%)' }}>
+            <Box key={title} sx={{ p: 2, border: 1, borderColor: 'site.accentBorder', borderRadius: '12px',
+              background: 'linear-gradient(135deg,var(--mui-palette-site-accent), transparent 70%)' }}>
               <Box sx={{ display: 'grid', placeItems: 'center', width: 24, height: 24, borderRadius: '50%',
-                color: 'primary.main', bgcolor: '#34441f', mb: 1.75 }}><InfoIcon name={icon} size={13} /></Box>
+                color: 'primary.main', bgcolor: 'site.accentBorder', mb: 1.75 }}><InfoIcon name={icon} size={13} /></Box>
               <Typography component="h3" sx={{ fontWeight: 700, mb: .5 }}>{title}</Typography>
               <Typography variant="body2" color="text.secondary">{text}</Typography>
             </Box>
@@ -112,25 +113,25 @@ export default function AboutPage() {
         </Box>
       </Section>
 
-      <Box component="section" id="get-started" sx={{ bgcolor: '#0a0b09', color: '#fff' }}>
+      <Box component="section" id="get-started" sx={{ bgcolor: 'site.story', color: 'text.primary' }}>
         <Box sx={{ ...wrap, display: 'grid', alignItems: 'center', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
           gap: { xs: 3, md: 7 }, py: { xs: 5, md: 7 } }}>
           <Box>
             <Eyebrow>Get started with Ticketwale</Eyebrow>
             <Typography component="h2" variant="h2" sx={heading}>Your event. Your audience. A simpler way to get started.</Typography>
-            <Typography sx={{ ...subtitle, color: '#cfd3c6', maxWidth: 330 }}>Bring your event to Ticketwale and take the next step towards reaching people who want to discover it.</Typography>
+            <Typography sx={{ ...subtitle, color: 'text.secondary', maxWidth: 330 }}>Bring your event to Ticketwale and take the next step towards reaching people who want to discover it.</Typography>
             <Stack direction="row" useFlexGap sx={{ gap: 2, alignItems: 'center', flexWrap: 'wrap' }}>
-              <InfoButton href="/events">Become an Organizer</InfoButton>
+              <OrganizerAuthActions />
               <Typography component="a" href="#why" sx={{ color: 'primary.main', fontSize: '0.8rem', fontWeight: 600,
                 textUnderlineOffset: 3 }}>Learn How It Works</Typography>
             </Stack>
           </Box>
           <Stack spacing={1}>
             {STEPS.map(([icon, title, text]) => (
-              <Box key={title} sx={{ border: '1px solid #2c3326', bgcolor: '#1b1e18', borderRadius: '12px', p: 2 }}>
+              <Box key={title} sx={{ border: 1, borderColor: 'divider', bgcolor: 'background.paper', borderRadius: '12px', p: 2 }}>
                 <Box sx={{ color: 'primary.main', mb: .75 }}><InfoIcon name={icon} size={14} /></Box>
                 <Typography component="h3" sx={{ color: 'primary.main', fontSize: '0.875rem', fontWeight: 700 }}>{title}</Typography>
-                <Typography sx={{ color: '#cfd3c6', fontSize: '0.8rem' }}>{text}</Typography>
+                <Typography sx={{ color: 'text.secondary', fontSize: '0.8rem' }}>{text}</Typography>
               </Box>
             ))}
           </Stack>
@@ -159,7 +160,7 @@ export default function AboutPage() {
         <Eyebrow>Out there, waiting for you</Eyebrow>
         <Typography component="h2" variant="h2" sx={heading}>Your city is full of stories<br />you haven’t lived yet.</Typography>
         <Typography sx={subtitle}>The little discoveries. The unexpected plans. The nights you’ll talk about long after they’re over.</Typography>
-        <Box sx={{ p: 2, bgcolor: '#1d2615', border: '1px solid #34441f', borderRadius: '12px' }}>
+        <Box sx={{ p: 2, bgcolor: 'site.accent', border: 1, borderColor: 'site.accentBorder', borderRadius: '12px' }}>
           <Eyebrow>Ticketwale at a glance</Eyebrow>
           <Box sx={{ display: 'grid', gap: 1, gridTemplateColumns: columns }}>
             {STATS.map(([label, count, title, text, image]) => (
@@ -178,7 +179,7 @@ export default function AboutPage() {
             ))}
           </Box>
         </Box>
-        <Box sx={{ bgcolor: 'primary.main', color: '#161815', borderRadius: '12px', p: { xs: 2.5, sm: 3.5 }, mt: 1.5 }}>
+        <Box sx={{ bgcolor: 'site.lime', color: 'site.onLime', borderRadius: '12px', p: { xs: 2.5, sm: 3.5 }, mt: 1.5 }}>
           <Eyebrow tone="#3b5a08">Your next moment starts here</Eyebrow>
           <Typography component="h2" variant="h2" sx={heading}>Ready to make your<br />next plan unforgettable?</Typography>
           <Typography sx={{ mb: 3, fontSize: '0.875rem' }}>Discover exciting events, find your next favourite experience, and make more moments matter.</Typography>

@@ -4,12 +4,15 @@ import {
   AppBar, Avatar, Box, Button, Divider, Drawer, IconButton, List, ListItemButton,
   Popover, Stack, SvgIcon, TextField, Typography,
 } from '@mui/material';
-import Image from 'next/image';
+import { BrandLogo } from '../theme/BrandLogo';
+import { ThemeToggle } from '../theme/ThemeToggle';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState, type MouseEvent } from 'react';
 import { cities } from '../data/catalog';
-import { brand, navigation, organizerHref, siteWidth } from '../data/site';
+import { navigation, organizerHref, siteWidth } from '../data/site';
+import { AuthHeaderActions } from '../features/auth/AuthHeaderActions';
+import { accountLinks, usePublicAuth } from '../features/auth/PublicAuthProvider';
 
 const defaultCity = 'Surat';
 const cityStorageKey = 'ticketwale-city';
@@ -17,6 +20,8 @@ const pill = { borderRadius: '999px', whiteSpace: 'nowrap' };
 
 export function SiteHeader({ plain }: { plain: boolean }) {
   const pathname = usePathname();
+  const { user, openAuth } = usePublicAuth();
+  const authContext = pathname === '/about' ? 'organizer' : 'user';
   const router = useRouter();
   const [menu, setMenu] = useState(false);
   const [cityAnchor, setCityAnchor] = useState<HTMLElement | null>(null);
@@ -57,7 +62,7 @@ export function SiteHeader({ plain }: { plain: boolean }) {
         minHeight: { xs: 64, md: 72 }, alignItems: 'center', gap: { xs: 1, md: 2.5 } }}>
         <Box component={Link} href="/" aria-label="Ticketwale home" sx={{ display: 'inline-flex', flexShrink: 0,
           '@media (max-width: 360px)': { '& img': { width: 96, height: 'auto' } } }}>
-          <Image src={brand.logo} alt={brand.name} width={113} height={34} style={{ objectFit: 'contain' }} />
+          <BrandLogo width={113} height={34} />
         </Box>
         {!plain && <Stack component="nav" aria-label="Primary navigation" direction="row" spacing={0.5}
           sx={{ display: { xs: 'none', lg: 'flex' }, ml: 0.5 }}>
@@ -71,12 +76,12 @@ export function SiteHeader({ plain }: { plain: boolean }) {
         <Stack direction="row" sx={{ ml: 'auto', gap: { xs: 0.2, sm: 1, md: 1.5 }, alignItems: 'center', minWidth: 0 }}>
           {!plain && <>
             <IconButton component={Link} href={searchHref} aria-label="Search events" size="small" sx={{ display: { xs: 'none', sm: 'inline-flex' } }}>
-              <Box component="img" src="/images/icons/search.svg" width={18} height={18} alt="" sx={{ filter: 'brightness(0) invert(1)' }} />
+              <Box component="img" src="/images/icons/search.svg" width={18} height={18} alt="" sx={{ filter: 'brightness(0) invert(1)', '.light &': { filter: 'brightness(0)' } }} />
             </IconButton>
             <Button color="inherit" onClick={showCity} aria-haspopup="dialog" aria-expanded={Boolean(cityAnchor)}
               aria-label={'Select city, current city ' + (currentCity?.name ?? defaultCity)}
               sx={{ ...pill, minWidth: 0, px: { xs: 0.5, sm: 1 }, gap: .4 }}>
-              <Box component="img" src="/images/icons/location.svg" width={16} height={16} alt="" sx={{ filter: 'brightness(0) invert(1)' }} />
+              <Box component="img" src="/images/icons/location.svg" width={16} height={16} alt="" sx={{ filter: 'brightness(0) invert(1)', '.light &': { filter: 'brightness(0)' } }} />
               <Box component="span" sx={{ fontSize: { xs: 12, sm: 14 } }}>{currentCity?.name ?? defaultCity}</Box>
               <Box component="span" sx={{ display: 'none', '@media (min-width: 1360px)': { display: 'inline' }, color: 'text.secondary' }}>, {currentCity?.state}</Box>
               <SvgIcon sx={{ fontSize: 15 }} aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" strokeWidth={2} /></SvgIcon>
@@ -85,8 +90,8 @@ export function SiteHeader({ plain }: { plain: boolean }) {
           </>}
           <Button component={Link} href={organizerHref} color="inherit" size="small"
             sx={{ ...pill, display: { xs: 'none', md: 'inline-flex' } }}>Become an Organizer</Button>
-          <Button component={Link} href="/login" variant="outlined" size="small"
-            sx={{ ...pill, bgcolor: '#1d2615', borderColor: '#34441f', px: { xs: 1, sm: 2 } }}>Sign In</Button>
+          <AuthHeaderActions />
+          <Box sx={{ display: 'none', '@media (min-width: 375px)': { display: 'inline-flex' } }}><ThemeToggle /></Box>
           <IconButton aria-label="Open menu" aria-expanded={menu} onClick={() => setMenu(true)}
             sx={{ display: { xs: 'inline-flex', lg: 'none' } }}>
             <SvgIcon><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" strokeWidth={2} /></SvgIcon>
@@ -105,7 +110,7 @@ export function SiteHeader({ plain }: { plain: boolean }) {
               <ListItemButton component="button" type="button" key={city.name} aria-label={city.name + ', ' + city.state}
                 selected={currentCity?.name === city.name} onClick={() => storeCity(city.name)}
                 sx={{ width: '100%', textAlign: 'left', gap: 1.25, borderRadius: 1 }}>
-                <Avatar sx={{ width: 32, height: 32, fontSize: 14, bgcolor: '#24311a', color: 'primary.main' }}>{city.name[0]}</Avatar>
+                <Avatar sx={{ width: 32, height: 32, fontSize: 14, bgcolor: 'site.avatar', color: 'primary.main' }}>{city.name[0]}</Avatar>
                 <Box><Typography sx={{ fontWeight: 650 }}>{city.name}</Typography><Typography variant="body2" color="text.secondary">{city.state}</Typography></Box>
               </ListItemButton>)}
             {!filteredCities.length &&
@@ -116,7 +121,8 @@ export function SiteHeader({ plain }: { plain: boolean }) {
       <Drawer anchor="right" open={menu} onClose={() => setMenu(false)} slotProps={{ paper: { sx: { width: 'min(360px, 100vw)' } } }}>
         <Stack component="nav" aria-label="Mobile navigation" sx={{ p: 2 }} spacing={1}>
           <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
-            <Image src={brand.logo} alt={brand.name} width={113} height={34} style={{ objectFit: 'contain' }} />
+            <BrandLogo width={113} height={34} />
+            <Box sx={{ ml: 'auto' }}><ThemeToggle /></Box>
             <IconButton aria-label="Close menu" onClick={() => setMenu(false)}>
               <SvgIcon><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" strokeWidth={2} /></SvgIcon>
             </IconButton>
@@ -126,7 +132,9 @@ export function SiteHeader({ plain }: { plain: boolean }) {
             onClick={() => setMenu(false)} sx={{ borderRadius: 1 }}>{label}</ListItemButton>)}
           <ListItemButton component={Link} href={searchHref} onClick={() => setMenu(false)}>Search events</ListItemButton>
           <ListItemButton component={Link} href={organizerHref} onClick={() => setMenu(false)}>Become an Organizer</ListItemButton>
-          <ListItemButton component={Link} href="/login" onClick={() => setMenu(false)}>Sign In</ListItemButton>
+          {user && authContext === 'user' ?
+            accountLinks.map(({ label, href }) => <ListItemButton key={href} component={Link} href={href} onClick={() => setMenu(false)}>{label}</ListItemButton>)
+            : <ListItemButton onClick={() => { setMenu(false); openAuth({ context: authContext }); }}>Sign In</ListItemButton>}
         </Stack>
       </Drawer>
     </AppBar>
