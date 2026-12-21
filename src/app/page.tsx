@@ -1,14 +1,21 @@
-import { Stack, Typography } from '@mui/material';
+import type { Metadata } from 'next';
+import { FeaturedHero } from '../components/home/FeaturedHero';
+import { HomeSections } from '../components/home/HomeSections';
+
+export const metadata: Metadata = {
+  title: 'Explore events, movies, sports & experiences in Surat',
+  description: 'Discover live events, movie showtimes, sports venues, and experiences in Surat with Ticketwale.',
+  openGraph: {
+    title: 'Explore Surat with Ticketwale',
+    description: 'Find your next live event, movie, game, or experience in Surat.',
+  },
+};
 
 export default function HomePage() {
   return (
-    <Stack
-      component="section"
-      spacing={2}
-      sx={{ bgcolor: 'background.paper', border: 1, borderColor: 'divider', borderRadius: 1, p: { xs: 3, sm: 5 } }}
-    >
-      <Typography variant="h1">Ticketing website</Typography>
-      <Typography color="text.secondary">The public site is ready for setup review.</Typography>
-    </Stack>
+    <>
+      <FeaturedHero />
+      <HomeSections />
+    </>
   );
 }

@@ -1,18 +1,24 @@
-import { Box, Container, Typography } from '@mui/material';
-import type { ReactNode } from 'react';
-import { appConfig } from '../config/app';
+'use client';
 
-export function SiteLayout({ children }: { children: ReactNode }) {
+import { Box } from '@mui/material';
+import { usePathname } from 'next/navigation';
+import type { ReactNode } from 'react';
+import { SiteHeader } from './SiteHeader';
+
+const infoSections = new Set(['blog', 'contact-us', 'faq', 'privacy-policy', 'terms-of-service', 'refund-policy']);
+
+export function SiteLayout({ children, footer }: { children: ReactNode; footer: ReactNode }) {
+  const [, section, , action] = usePathname().split('/');
+  const booking = section === 'book' || (section === 'sports' && (action === 'book' || action === 'checkout'));
+  const auth = section === 'login' || section === 'verify-otp';
+  const plain = infoSections.has(section) || section === 'about';
   return (
     <>
-      <Box component="header" sx={{ bgcolor: 'background.paper', borderBottom: 1, borderColor: 'divider' }}>
-        <Container maxWidth="lg" sx={{ display: 'flex', alignItems: 'center', minHeight: { xs: 56, sm: 72 } }}>
-          <Typography variant="subtitle1">{appConfig.name}</Typography>
-        </Container>
-      </Box>
-      <Container component="main" maxWidth="lg" sx={{ py: { xs: 4, md: 8 } }}>
-        {children}
-      </Container>
+      <Box component="a" href="#main" sx={{ position: 'fixed', top: 8, left: 8, p: 1, transform: 'translateY(-160%)',
+        zIndex: 2000, bgcolor: 'primary.main', color: 'primary.contrastText', '&:focus': { transform: 'none' } }}>Skip to content</Box>
+      {!booking && !auth && <SiteHeader plain={plain} />}
+      <Box component="main" id="main" sx={{ minHeight: '60vh', minWidth: 0 }}>{children}</Box>
+      {!booking && !auth && !infoSections.has(section) && footer}
     </>
   );
 }
