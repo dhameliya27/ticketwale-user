@@ -9,7 +9,7 @@ import { formatPrice } from '../../data/site';
 import { Icon } from '../discovery/Icon';
 import { BookingShell, Estimate, selectionHeading, summaryCard } from './BookingShell';
 
-function Stepper({ label, value, min, max, onChange }: { label: string; value: number; min: number; max: number; onChange: (value: number) => void }) {
+export function Stepper({ label, value, min, max, onChange }: { label: string; value: number; min: number; max: number; onChange: (value: number) => void }) {
   return <Stack role="group" aria-label={label} direction="row" sx={{ alignItems: "center",  border: '1px solid', borderColor: 'divider', borderRadius: '8px', flexShrink: 0 }}>
     <IconButton size="small" aria-label={`Decrease ${label}`} disabled={value <= min} onClick={() => onChange(value - 1)}><Icon name="minus" sx={{ fontSize: 15 }} /></IconButton>
     <Typography component="output" aria-live="polite" sx={{ px: 0.8, textAlign: 'center', minWidth: 20 }}>{value}</Typography>

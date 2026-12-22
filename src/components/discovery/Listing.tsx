@@ -8,6 +8,7 @@ import { cities, type CatalogItem } from '../../data/catalog';
 import { listingContent, type FilterKey, type ListingSection } from '../../data/discovery';
 import { DiscoveryCard } from './DiscoveryCard';
 import { Icon } from './Icon';
+import { LiveEvents } from './LiveEvents';
 
 const panel = { width: 'calc(100% - 32px)', maxWidth: siteWidth, mx: 'auto' } as const;
 const grid = { display: 'grid', gap: { xs: 2, md: '24px 16px' }, gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: 'repeat(2, minmax(0, 1fr))', lg: 'repeat(3, minmax(0, 1fr))' } } as const;
@@ -102,6 +103,7 @@ export function Listing({ section, items }: { section: ListingSection; items: Ca
         <Typography color="text.secondary" variant="body2">{content.description}</Typography>
       </Box>
     </Box>
+    {section === 'events' && <LiveEvents />}
     <Box sx={{ ...panel, display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(200px, 260px) minmax(0, 1fr)' }, gap: { xs: 3, md: 4 }, pt: 2, pb: 6 }}>
       <Stack component="aside" aria-label="Filters" spacing={1.4} sx={{ alignSelf: 'start', position: { md: 'sticky' }, top: 84, minWidth: 0 }}>
         <Typography component="h2" variant="subtitle1" sx={{ fontSize: '1.12rem' }}>{content.sidebar}</Typography>
@@ -129,6 +131,7 @@ export function Listing({ section, items }: { section: ListingSection; items: Ca
         </Stack>
       </Stack>
       <Box sx={{ minWidth: 0 }}>
+        {section === 'events' && <Typography component="h2" variant="subtitle1" sx={{ mb: 1 }}>Sample Events</Typography>}
         <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center", gap: 1,  mb: 2 }}>
           <Typography variant="body2" color="text.secondary" aria-live="polite">{filtered.length} {content.label.toLowerCase()} found</Typography>
           <TextField select size="small" value={sort} onChange={(event) => change('sort', event.target.value)} label="Sort by" sx={{ minWidth: 125 }}>

@@ -19,10 +19,8 @@ const nextConfig: NextConfig = {
         target.search || target.hash || target.username || target.password) {
       throw new Error('TICKETWALE_API_BASE_URL must be an HTTP or HTTPS backend origin.');
     }
-    return [{
-      source: '/api/v1/public-auth/:path*',
-      destination: target.origin + '/api/v1/public-auth/:path*',
-    }];
+    return ['/api/v1/public-auth/:path*', '/api/v1/public/events/:path*', '/api/uploads/:path*']
+      .map(source => ({ source, destination: target.origin + source }));
   },
 };
 
