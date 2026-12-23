@@ -1,5 +1,8 @@
-import { bookingParams, BookingRoute, type BookingRouteProps } from '../../../../components/booking/BookingRoute';
+﻿import { notFound, redirect } from 'next/navigation';
+import { isLiveEventId } from '../../../../data/liveEvents';
 
-export const metadata = { title: 'Court checkout preview', robots: { index: false } };
-export const generateStaticParams = () => bookingParams(true);
-export default function SportCheckoutPage(props: BookingRouteProps) { return <BookingRoute {...props} sports checkout />; }
+export default async function SportCheckoutPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  if (!isLiveEventId(slug)) notFound();
+  redirect('/book/' + slug);
+}

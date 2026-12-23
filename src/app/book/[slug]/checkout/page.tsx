@@ -1,5 +1,12 @@
-import { bookingParams, BookingRoute, type BookingRouteProps } from '../../../../components/booking/BookingRoute';
+﻿import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
+import { WebsiteCheckout } from '../../../../components/booking/WebsiteCheckout';
+import { isLiveEventId } from '../../../../data/liveEvents';
 
-export const metadata = { title: 'Checkout preview', robots: { index: false } };
-export const generateStaticParams = () => bookingParams(false);
-export default function CheckoutPage(props: BookingRouteProps) { return <BookingRoute {...props} checkout />; }
+export const metadata = { title: 'Ticketwale Checkout', robots: { index: false } };
+
+export default async function CheckoutPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  if (!isLiveEventId(slug)) notFound();
+  return <Suspense fallback={<p role="status">Loading checkout…</p>}><WebsiteCheckout eventId={slug} /></Suspense>;
+}

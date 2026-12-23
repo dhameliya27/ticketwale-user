@@ -1,8 +1,8 @@
-import { Suspense } from 'react';
-import { getCatalog } from '../../data/catalog';
+﻿import { Suspense } from 'react';
 import type { ListingSection } from '../../data/discovery';
-import { Listing, ListingSkeleton } from './Listing';
+import { ListingSkeleton } from './Listing';
+import { LiveCatalogue } from './LiveEvents';
 
 export function ListingRoute({ section }: { section: ListingSection }) {
-  return <Suspense fallback={<ListingSkeleton />}><Listing section={section} items={getCatalog(section)} /></Suspense>;
+  return <Suspense fallback={<ListingSkeleton />}><LiveCatalogue section={section} /></Suspense>;
 }

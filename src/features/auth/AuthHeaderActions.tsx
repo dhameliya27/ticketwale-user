@@ -9,7 +9,7 @@ import { useSnackbar } from '../../components/feedback/SnackbarProvider';
 
 export function AuthHeaderActions() {
   const organizer = usePathname() === '/about';
-  const { user, openAuth, signOut } = usePublicAuth();
+  const { user, loading, openAuth, signOut } = usePublicAuth();
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const [busy, setBusy] = useState(false);
   const notify = useSnackbar();
@@ -30,7 +30,8 @@ export function AuthHeaderActions() {
     }
   }
 
-  if (!user || organizer) return <Button variant="outlined" size="small"
+  if (loading && !user) return null;
+  if (!user) return <Button variant="outlined" size="small"
     sx={{ borderRadius: '999px', whiteSpace: 'nowrap', bgcolor: 'site.accent', borderColor: 'site.accentBorder', px: { xs: 1, sm: 2 } }}
     onClick={() => openAuth({ context: organizer ? 'organizer' : 'user' })}>Sign In</Button>;
 

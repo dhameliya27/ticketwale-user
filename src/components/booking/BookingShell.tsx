@@ -11,7 +11,7 @@ export const selectionHeading = { fontSize: { xs: '1.15rem', md: '1rem' }, fontW
 export const summaryCard = { p: 2, bgcolor: 'background.paper', border: '1px solid', borderColor: 'divider', borderRadius: '12px' } as const;
 
 export function BookingShell({ backHref, children, summary }: { backHref: string; children: ReactNode; summary: ReactNode }) {
-  return <Stack sx={{ minHeight: '100vh', overflow: 'hidden' }}>
+  return <Stack sx={{ minHeight: '100vh', overflowX: 'clip' }}>
     <Box sx={{ flexGrow: 1, display: 'grid', gridTemplateColumns: { xs: 'minmax(0,1fr)', md: 'repeat(2,minmax(0,1fr))' } }}>
       <Box sx={{ px: { xs: 2, md: 4, lg: 7 }, pt: { xs: 2, md: 3.5 }, pb: 4 }}>
         <Stack sx={{ gap: 3, width: '100%', maxWidth: 494, ml: { md: 'auto' }, mr: { xs: 'auto', md: 0 } }}>

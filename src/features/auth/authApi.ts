@@ -48,7 +48,7 @@ export class PublicAuthError extends Error {
   }
 }
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
+export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
   try {
     response = await fetch(apiPath + path, { credentials: 'same-origin', cache: 'no-store', ...init });

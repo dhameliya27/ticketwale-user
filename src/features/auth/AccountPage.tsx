@@ -5,14 +5,15 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { accountLinks, usePublicAuth } from './PublicAuthProvider';
+import { AccountHistory } from './AccountHistory';
 
 const copy = {
   profile: { title: 'My Profile', message: 'Your Ticketwale account details.' },
-  bookings: { title: 'My Bookings', message: 'Bookings will appear here once booking services are available.' },
-  tickets: { title: 'My Tickets', message: 'Issued tickets will appear here once ticket services are available.' },
+  bookings: { title: 'My Bookings' },
+  tickets: { title: 'My Tickets' },
 } as const;
 
-export function AccountPage({ section }: { section: keyof typeof copy }) {
+export function AccountPage({ section, id }: { section: keyof typeof copy; id?: string }) {
   const router = useRouter();
   const pathname = usePathname();
   const { user, loading, error, refresh } = usePublicAuth();
@@ -24,8 +25,8 @@ export function AccountPage({ section }: { section: keyof typeof copy }) {
     return () => { mounted = false; };
   }, [pathname, refresh]);
   useEffect(() => {
-    if (!checking && !user && !error) router.replace('/login?' + new URLSearchParams({ next: pathname }));
-  }, [checking, error, pathname, router, user]);
+    if (!checking && !user && !error) router.replace('/login?' + new URLSearchParams({ next: '/account/' + section }));
+  }, [checking, error, router, section, user]);
 
   return <Box sx={{ mx: 'auto', maxWidth: 930, px: 2, py: { xs: 4, md: 7 } }}>
     {checking ? <CircularProgress aria-label="Checking your session" size={24} /> :
@@ -38,15 +39,13 @@ export function AccountPage({ section }: { section: keyof typeof copy }) {
               variant={pathname === href ? 'contained' : 'outlined'} aria-current={pathname === href ? 'page' : undefined}>{label}</Button>)}
           </Stack>
           <Typography component="h1" variant="h3">{copy[section].title}</Typography>
-          <Paper variant="outlined" sx={{ p: { xs: 2, sm: 3 } }}>
+          {section === 'profile' ? <Paper variant="outlined" sx={{ p: { xs: 2, sm: 3 } }}>
             <Stack spacing={1.5}>
-              <Typography color="text.secondary">{copy[section].message}</Typography>
-              {section === 'profile' && <>
-                <Typography sx={{ overflowWrap: 'anywhere' }}><strong>Name</strong> {user.name}</Typography>
-                <Typography sx={{ overflowWrap: 'anywhere' }}><strong>Email address</strong> {user.email}</Typography>
-              </>}
+              <Typography color="text.secondary">{copy.profile.message}</Typography>
+              <Typography sx={{ overflowWrap: 'anywhere' }}><strong>Name</strong> {user.name}</Typography>
+              <Typography sx={{ overflowWrap: 'anywhere' }}><strong>Email address</strong> {user.email}</Typography>
             </Stack>
-          </Paper>
+          </Paper> : <AccountHistory key={section + (id ?? '')} section={section} id={id} userKey={user.email} />}
         </Stack>}
   </Box>;
 }

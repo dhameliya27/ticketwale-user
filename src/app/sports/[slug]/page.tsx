@@ -1,14 +1,8 @@
-import { notFound } from 'next/navigation';
-import { detailMetadata, detailSlugs, ItemDetail } from '../../../components/discovery/ItemDetail';
-import { getItem } from '../../../data/catalog';
+﻿import { notFound, redirect } from 'next/navigation';
+import { isLiveEventId } from '../../../data/liveEvents';
 
-type Props = { params: Promise<{ slug: string }> };
-
-export function generateStaticParams() { return detailSlugs(true); }
-export async function generateMetadata({ params }: Props) { return detailMetadata(getItem((await params).slug, 'sports')); }
-
-export default async function SportDetailPage({ params }: Props) {
-  const item = getItem((await params).slug, 'sports');
-  if (!item) notFound();
-  return <ItemDetail item={item} />;
+export default async function SportDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  if (!isLiveEventId(slug)) notFound();
+  redirect('/events/' + slug);
 }

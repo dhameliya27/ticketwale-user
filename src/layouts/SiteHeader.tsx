@@ -13,6 +13,7 @@ import { cities } from '../data/catalog';
 import { navigation, organizerHref, siteWidth } from '../data/site';
 import { AuthHeaderActions } from '../features/auth/AuthHeaderActions';
 import { accountLinks, usePublicAuth } from '../features/auth/PublicAuthProvider';
+import { useSnackbar } from '../components/feedback/SnackbarProvider';
 
 const defaultCity = 'Surat';
 const cityStorageKey = 'ticketwale-city';
@@ -20,7 +21,8 @@ const pill = { borderRadius: '999px', whiteSpace: 'nowrap' };
 
 export function SiteHeader({ plain }: { plain: boolean }) {
   const pathname = usePathname();
-  const { user, openAuth } = usePublicAuth();
+  const { user, loading, openAuth, signOut } = usePublicAuth();
+  const notify = useSnackbar();
   const authContext = pathname === '/about' ? 'organizer' : 'user';
   const router = useRouter();
   const [menu, setMenu] = useState(false);
@@ -88,8 +90,8 @@ export function SiteHeader({ plain }: { plain: boolean }) {
             </Button>
             <Divider orientation="vertical" flexItem sx={{ my: 2, display: { xs: 'none', lg: 'block' } }} />
           </>}
-          <Button component={Link} href={organizerHref} color="inherit" size="small"
-            sx={{ ...pill, display: { xs: 'none', md: 'inline-flex' } }}>Become an Organizer</Button>
+          {!loading && !user && <Button component={Link} href={organizerHref} color="inherit" size="small"
+            sx={{ ...pill, display: { xs: 'none', md: 'inline-flex' } }}>Become an Organizer</Button>}
           <AuthHeaderActions />
           <Box sx={{ display: 'none', '@media (min-width: 375px)': { display: 'inline-flex' } }}><ThemeToggle /></Box>
           <IconButton aria-label="Open menu" aria-expanded={menu} onClick={() => setMenu(true)}
@@ -131,10 +133,17 @@ export function SiteHeader({ plain }: { plain: boolean }) {
             selected={isActive(href)} aria-current={isActive(href) ? 'page' : undefined}
             onClick={() => setMenu(false)} sx={{ borderRadius: 1 }}>{label}</ListItemButton>)}
           <ListItemButton component={Link} href={searchHref} onClick={() => setMenu(false)}>Search events</ListItemButton>
-          <ListItemButton component={Link} href={organizerHref} onClick={() => setMenu(false)}>Become an Organizer</ListItemButton>
-          {user && authContext === 'user' ?
-            accountLinks.map(({ label, href }) => <ListItemButton key={href} component={Link} href={href} onClick={() => setMenu(false)}>{label}</ListItemButton>)
-            : <ListItemButton onClick={() => { setMenu(false); openAuth({ context: authContext }); }}>Sign In</ListItemButton>}
+          {!loading && !user && <>
+            <ListItemButton component={Link} href={organizerHref} onClick={() => setMenu(false)}>Become an Organizer</ListItemButton>
+            <ListItemButton onClick={() => { setMenu(false); openAuth({ context: authContext }); }}>Sign In</ListItemButton>
+          </>}
+          {user && <>
+            {accountLinks.map(({ label, href }) => <ListItemButton key={href} component={Link} href={href} onClick={() => setMenu(false)}>{label}</ListItemButton>)}
+            <ListItemButton onClick={() => {
+              setMenu(false);
+              void signOut().catch(cause => notify({ severity: 'error', message: cause instanceof Error ? cause.message : 'Logout failed.' }));
+            }}>Logout</ListItemButton>
+          </>}
         </Stack>
       </Drawer>
     </AppBar>

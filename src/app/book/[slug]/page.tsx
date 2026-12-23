@@ -1,10 +1,11 @@
-import { bookingParams, BookingRoute, type BookingRouteProps } from '../../../components/booking/BookingRoute';
+﻿import { notFound } from 'next/navigation';
 import { LiveEventDetail } from '../../../components/discovery/LiveEventDetail';
 import { isLiveEventId } from '../../../data/liveEvents';
 
-export const metadata = { title: 'Select date, time & tickets', robots: { index: false } };
-export const generateStaticParams = () => bookingParams(false);
-export default async function BookPage(props: BookingRouteProps) {
-  const { slug } = await props.params;
-  return isLiveEventId(slug) ? <LiveEventDetail id={slug} standalone /> : <BookingRoute {...props} />;
+export const metadata = { title: 'Choose Tickets', robots: { index: false } };
+
+export default async function BookPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  if (!isLiveEventId(slug)) notFound();
+  return <LiveEventDetail id={slug} standalone />;
 }
